@@ -54,7 +54,6 @@ public class GreetingCard {
                 "\n";
     }
 
-    // This method replaces toString()
     public String formatCard() {
         StringBuilder result = new StringBuilder();
 
@@ -67,20 +66,16 @@ public class GreetingCard {
             int currentBlockSize = Math.min(5, linesLeft);
             int extraLines = 5 - currentBlockSize;
 
-            // Top border
             result.append(generateBoundaryLine());
 
-            // Card lines
             for (int j = 0; j < currentBlockSize; j++) {
                 result.append(generateCenteredLine(lines[i + j]));
             }
 
-            // Fill extra lines if fewer than 5
             for (int j = 0; j < extraLines; j++) {
                 result.append(generateCenteredLine(""));
             }
 
-            // Bottom border
             result.append(generateBoundaryLine());
         }
 
