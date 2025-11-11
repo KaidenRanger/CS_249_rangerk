@@ -4,30 +4,25 @@ import java.util.Scanner;
 
 public class Hallmark {
     public static GreetingCard generateCard(Scanner input) {
-        System.out.print("Enter boundary character: ");
-        char boundaryChar = input.nextLine().charAt(0);
+        System.out.println("Enter boundary character:");
+        char boundary = input.nextLine().charAt(0);
 
-        System.out.print("Enter number of lines: ");
+        System.out.println("Enter number of lines:");
         int numLines = Integer.parseInt(input.nextLine());
 
-        String[] allLines = new String[numLines];
-
         System.out.println("Enter lines:");
+        String[] lines = new String[numLines];
         for (int i = 0; i < numLines; i++) {
-            allLines[i] = input.nextLine();
+            lines[i] = input.nextLine();
         }
 
-        return new GreetingCard(allLines, boundaryChar);
+        return new GreetingCard(lines, boundary); // no printing here
     }
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-
         GreetingCard card = generateCard(input);
-
         System.out.println("For any occasion:");
-        System.out.println(card.toString());
-
-        input.close();
+        System.out.print(card);
     }
 }
