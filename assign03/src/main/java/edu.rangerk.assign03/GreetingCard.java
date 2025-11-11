@@ -46,16 +46,13 @@ public class GreetingCard {
         int leftPadding = paddingNeeded / 2;
         int rightPadding = paddingNeeded - leftPadding;
 
-        return boundaryChar +
-                " ".repeat(leftPadding) +
+        return (boundaryChar + "").repeat(leftPadding) +
                 text +
-                " ".repeat(rightPadding) +
-                boundaryChar +
+                (boundaryChar + "").repeat(rightPadding) +
                 "\n";
     }
 
-    // This method replaces toString()
-    public String formatCard() {
+    public String toString() {
         StringBuilder result = new StringBuilder();
 
         for (int i = 0; i < lines.length; i += 5) {
@@ -67,20 +64,18 @@ public class GreetingCard {
             int currentBlockSize = Math.min(5, linesLeft);
             int extraLines = 5 - currentBlockSize;
 
-            // Top border
+            result.append(generateBoundaryLine());
             result.append(generateBoundaryLine());
 
-            // Card lines
             for (int j = 0; j < currentBlockSize; j++) {
                 result.append(generateCenteredLine(lines[i + j]));
             }
 
-            // Fill extra lines if fewer than 5
             for (int j = 0; j < extraLines; j++) {
                 result.append(generateCenteredLine(""));
             }
 
-            // Bottom border
+            result.append(generateBoundaryLine());
             result.append(generateBoundaryLine());
         }
 
