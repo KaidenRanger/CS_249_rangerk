@@ -1,6 +1,8 @@
 package edu.realemj.exercises.inheritance;
 
 import edu.realemj.exercises.math.Matrix;
+import edu.realemj.exercises.math.Utility;
+import edu.realemj.exercises.exceptions.InvalidRadiusException;
 
 public class Circle extends Shape {
     private double radius = 1.0;
@@ -9,16 +11,18 @@ public class Circle extends Shape {
         // super();
     }
 
-    public Circle(double radius) {
+    public Circle(double radius) throws InvalidRadiusException {
         // super();
         setRadius(radius);
     }
 
-    public Circle(double radius, Matrix pos) {
+    public Circle(double radius, Matrix pos) throws InvalidRadiusException {
         this(radius, pos, false);
     }
 
-    public Circle(double radius, Matrix pos, boolean filled) {
+    public Circle(double radius, Matrix pos, boolean filled)
+        throws InvalidRadiusException {
+
         super(pos, filled);
         setRadius(radius);
     }
@@ -27,9 +31,13 @@ public class Circle extends Shape {
         return radius;
     }
 
-    public void setRadius(double radius) {
+    public void setRadius(double radius) throws InvalidRadiusException {
         if(radius >= 0.0) {
             this.radius = radius;
+        }
+        else {
+            throw new InvalidRadiusException(
+                    "Radius should not be negative: " + radius);
         }
     }
 
@@ -39,6 +47,25 @@ public class Circle extends Shape {
         s += " comes from ";
         s += super.toString();
         return s;
+    }
+
+    @Override
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        boolean isEqual = false;
+
+        if(other instanceof Circle cother) {
+            if(Utility.equals(radius, cother.radius) &&
+                super.equals(other)) {
+                isEqual = true;
+            }
+        }
+
+        return isEqual;
     }
 
 }
