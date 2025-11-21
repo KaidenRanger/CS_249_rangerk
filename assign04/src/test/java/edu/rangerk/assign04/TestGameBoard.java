@@ -1,4 +1,4 @@
-package edu.realemj.assign04;
+package edu.rangerk.assign04;
 import org.testng.Assert;
 import org.testng.annotations.*;
 
@@ -26,12 +26,12 @@ public class TestGameBoard {
 
     @Test(dataProvider = "mapGen")
     public void test_getRowCnt(GameBoard myMap, Integer rowCnt, Integer colCnt, Character defaultChar) {
-        Assert.assertEquals(myMap.getRowCnt(), rowCnt.intValue());        
+        Assert.assertEquals(myMap.GetRowCnt(), rowCnt.intValue());
     }
 
     @Test(dataProvider = "mapGen")
     public void test_getColCnt(GameBoard myMap, Integer rowCnt, Integer colCnt, Character defaultChar) {
-        Assert.assertEquals(myMap.getColCnt(), colCnt.intValue());        
+        Assert.assertEquals(myMap.GetColCnt(), colCnt.intValue());
     }
 
     @Test(dataProvider = "mapGen")
@@ -58,18 +58,18 @@ public class TestGameBoard {
     public void test_GetAndSetPos(GameBoard myMap, Integer rowCnt, Integer colCnt, Character defaultChar) {
         
         // Check negative
-        Assert.assertEquals(myMap.getPos(-1, -1), ' ');
-        Assert.assertEquals(myMap.getPos(-1, 0), ' ');
-        Assert.assertEquals(myMap.getPos(0, -1), ' ');
+        Assert.assertEquals(myMap.GetPos(-1, -1), ' ');
+        Assert.assertEquals(myMap.GetPos(-1, 0), ' ');
+        Assert.assertEquals(myMap.GetPos(0, -1), ' ');
 
         Assert.assertFalse(myMap.setPos(-1, -1, '!'));
         Assert.assertFalse(myMap.setPos(-1, 0, '!'));
         Assert.assertFalse(myMap.setPos(0, -1, '!'));
 
         // Check just outside
-        Assert.assertEquals(myMap.getPos(0, colCnt), ' ');
-        Assert.assertEquals(myMap.getPos(rowCnt, 0), ' ');
-        Assert.assertEquals(myMap.getPos(rowCnt, colCnt), ' ');
+        Assert.assertEquals(myMap.GetPos(0, colCnt), ' ');
+        Assert.assertEquals(myMap.GetPos(rowCnt, 0), ' ');
+        Assert.assertEquals(myMap.GetPos(rowCnt, colCnt), ' ');
 
         Assert.assertFalse(myMap.setPos(0, colCnt, '!'));
         Assert.assertFalse(myMap.setPos(rowCnt, 0, '!'));
@@ -83,7 +83,7 @@ public class TestGameBoard {
             char c = ((char)(Math.random()*127));
 
             Assert.assertTrue(myMap.setPos(row, col, c));
-            Assert.assertEquals(myMap.getPos(row, col), c);
+            Assert.assertEquals(myMap.GetPos(row, col), c);
         }
     }
 
