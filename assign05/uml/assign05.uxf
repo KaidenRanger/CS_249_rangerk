@@ -13,9 +13,9 @@
 --
 - name: String
 --
-+ Giant(String name)
++ Giant(name:String)
 + getName( ):String
-+ setName(String)
++ setName(name:String):void
 + toString( ):String</panel_attributes>
     <additional_attributes/>
   </element>
@@ -29,7 +29,7 @@
     </coordinates>
     <panel_attributes>Tree
 --
-+ Tree(String name)
++ Tree(name:String)
 + toString ( ):String
 + speak ( ):String</panel_attributes>
     <additional_attributes/>
@@ -44,7 +44,7 @@
     </coordinates>
     <panel_attributes>Troll
 --
-+ Troll(String name)
++ Troll(name:String)
 + toString( ):String
 + cook( ):String</panel_attributes>
     <additional_attributes/>
@@ -59,7 +59,7 @@
     </coordinates>
     <panel_attributes>Ent
 --
-+ Ent (String name)
++ Ent (name:String)
 + toString( ):String
 + speak( ):String</panel_attributes>
     <additional_attributes/>
@@ -74,7 +74,7 @@
     </coordinates>
     <panel_attributes>Huorn
 --
-+ Huorn(String name)
++ Huorn(name:String)
 + toString( ):String
 + speak( ):String</panel_attributes>
     <additional_attributes/>
@@ -82,49 +82,45 @@
   <element>
     <id>Relation</id>
     <coordinates>
-      <x>380</x>
-      <y>280</y>
-      <w>150</w>
-      <h>70</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-&lt;&lt;instanceOf&gt;&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;130.0;50.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>230</x>
-      <y>280</y>
-      <w>180</w>
-      <h>70</h>
-    </coordinates>
-    <panel_attributes>lt=&lt;.
-&lt;&lt;instanceOf&gt;&gt;</panel_attributes>
-    <additional_attributes>160.0;10.0;10.0;50.0</additional_attributes>
-  </element>
-  <element>
-    <id>Relation</id>
-    <coordinates>
-      <x>260</x>
+      <x>310</x>
       <y>130</y>
-      <w>150</w>
+      <w>110</w>
       <h>80</h>
     </coordinates>
-    <panel_attributes>lt=&lt;.
-&lt;&lt;instanceOf&gt;&gt;</panel_attributes>
-    <additional_attributes>10.0;10.0;130.0;60.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;90.0;60.0</additional_attributes>
   </element>
   <element>
     <id>Relation</id>
     <coordinates>
       <x>140</x>
       <y>130</y>
-      <w>150</w>
+      <w>120</w>
       <h>80</h>
     </coordinates>
-    <panel_attributes>lt=&lt;.
-&lt;&lt;instanceOf&gt;&gt;</panel_attributes>
-    <additional_attributes>130.0;10.0;10.0;60.0</additional_attributes>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>100.0;10.0;10.0;60.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>240</x>
+      <y>280</y>
+      <w>120</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>100.0;10.0;10.0;50.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>420</x>
+      <y>280</y>
+      <w>90</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;70.0;50.0</additional_attributes>
   </element>
 </diagram>
