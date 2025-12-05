@@ -21,6 +21,15 @@ public class GameBoard {
             }
         }
     }
+    public void clearBoard(char fill) {
+        this.fillChar = fill;
+        for (int r = 0; r < rowCnt; r++) {
+            for (int c = 0; c < colCnt; c++) {
+                board[r][c] = fill;
+            }
+        }
+    }
+
     public int GetRowCnt() {
         return rowCnt;
     }
