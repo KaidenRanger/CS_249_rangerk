@@ -4,10 +4,10 @@ import java.util.Scanner;
 
 public class Hallmark {
     public static GreetingCard generateCard(Scanner input) {
-        System.out.print("Enter boundary character: ");
+        System.out.println("Enter boundary character:");
         char boundaryChar = input.nextLine().charAt(0);
 
-        System.out.print("Enter number of lines: ");
+        System.out.println("Enter number of lines:");
         int numLines = Integer.parseInt(input.nextLine());
 
         String[] allLines = new String[numLines];
